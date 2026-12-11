@@ -1,85 +1,51 @@
 ---
-const places = [
+interface FeaturedHighlight {
+	category: string;
+	image?: string;
+	alt?: string;
+	artClass?: string;
+	mark?: string;
+	artLabel?: string;
+	number: string;
+	type: string;
+	name: string;
+	description: string;
+}
+
+const featuredHighlights: FeaturedHighlight[] = [
 	{
-		number: "01",
-		category: "nature",
-		type: "WATERFALLS · NATURE",
-		name: "Mag-aso Falls",
-		description:
-			"Follow the sound of rushing water to a cool, green escape tucked into the countryside.",
+		category: "heritage",
 		image: "/images/mag-aso.jpg",
-		alt: "A waterfall tumbling through a lush green landscape",
-		href: "",
-		linkLabel: "",
-		mark: "",
-		artLabel: "",
-		artClass: "",
+		alt: "Mag-Aso Falls surrounded by lush greenery",
+		number: "01",
+		type: "NATURE",
+		name: "Mag-Aso Falls",
+		description:
+			"A refreshing highland waterfall known for its clear spray and cool, green surroundings.",
 	},
 	{
+		category: "heritage",
+		artClass: "heritage-art-plaza",
+		mark: "P",
+		artLabel: "Kabankalan City",
 		number: "02",
-		category: "nature",
-		type: "HIGHLANDS · RESORT",
-		name: "Balicaocao Highland Resort",
+		type: "LANDMARK",
+		name: "Kabankalan City Plaza",
 		description:
-			"Take the road uphill for open-air views, a change of pace, and a little room to breathe.",
-		image: "/images/balicaocao.jpg",
-		alt: "Layered mountain peaks beneath a soft morning sky",
-		href: "",
-		linkLabel: "",
-		mark: "",
-		artLabel: "",
-		artClass: "",
+			"The city's welcoming public heart, where community life and local events come together.",
 	},
 	{
-		number: "04",
 		category: "heritage",
-		type: "HERITAGE · CITY",
-		name: "St. Francis Xavier Cathedral",
-		description:
-			"Pause in the heart of the city and discover a landmark woven into local life.",
-		image: "/images/cathedral.jpg",
-		alt: "Historic stone architecture with graceful arches",
-		href: "",
-		linkLabel: "",
-		mark: "",
-		artLabel: "",
-		artClass: "",
-	},
-	{
-		number: "05",
-		category: "heritage",
-		type: "FAITH · DANCE · DEVOTION",
-		name: "Sinulog de Kabankalan",
-		description:
-			"A community celebration of faith, expressed through the energy and rhythm of Sinulog.",
-		image: "/images/sinulog.jpg",
-		alt: "",
-		href: "#sinulog-de-kabankalan",
-		linkLabel: "Read about Sinulog de Kabankalan",
-		mark: "S",
-		artLabel: "FAITH · DANCE · DEVOTION",
-		artClass: "heritage-art--sinulog",
-	},
-	{
-		number: "06",
-		category: "heritage",
-		type: "CULTURE · COMMUNITY · JOY",
+		artClass: "heritage-art-culture",
+		mark: "U",
+		artLabel: "Udyakan Festival",
+		number: "03",
+		type: "CULTURE",
 		name: "Udyakan Festival",
 		description:
-			"Discover local culture and community spirit at Kabankalan’s Udyakan Festival.",
-		image: "/images/udyakan.jpg",
-		alt: "",
-		href: "#udyakan-festival",
-		linkLabel: "Read about Udyakan Festival",
-		mark: "U",
-		artLabel: "CULTURE · COMMUNITY · JOY",
-		artClass: "heritage-art--udyakan",
+			"A joyful celebration of Kabankalan's culture, community spirit, and local traditions.",
 	},
 ];
-
-const featuredHighlights = places
-	.filter((place) => place.category === "heritage")
-	.slice(0, 3);
 ---
 
 <!doctype html>
@@ -226,7 +192,7 @@ const featuredHighlights = places
 						</p>
 					</div>
 					<div class="place-grid">
-						{featuredHighlights.map((place) => (
+						{featuredHighlights.map((place: FeaturedHighlight) => (
 							<article
 								class="place-card"
 								data-category={place.category}
