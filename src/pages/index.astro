@@ -1,16 +1,1688 @@
 ---
+const places = [
+	{
+		number: "01",
+		category: "nature",
+		type: "WATERFALLS · NATURE",
+		name: "Mag-aso Falls",
+		description:
+			"Follow the sound of rushing water to a cool, green escape tucked into the countryside.",
+		image: "/images/mag-aso.jpg",
+		alt: "A waterfall tumbling through a lush green landscape",
+		href: "",
+		linkLabel: "",
+		mark: "",
+		artLabel: "",
+		artClass: "",
+	},
+	{
+		number: "02",
+		category: "nature",
+		type: "HIGHLANDS · RESORT",
+		name: "Balicaocao Highland Resort",
+		description:
+			"Take the road uphill for open-air views, a change of pace, and a little room to breathe.",
+		image: "/images/balicaocao.jpg",
+		alt: "Layered mountain peaks beneath a soft morning sky",
+		href: "",
+		linkLabel: "",
+		mark: "",
+		artLabel: "",
+		artClass: "",
+	},
+	{
+		number: "04",
+		category: "heritage",
+		type: "HERITAGE · CITY",
+		name: "St. Francis Xavier Cathedral",
+		description:
+			"Pause in the heart of the city and discover a landmark woven into local life.",
+		image: "/images/cathedral.jpg",
+		alt: "Historic stone architecture with graceful arches",
+		href: "",
+		linkLabel: "",
+		mark: "",
+		artLabel: "",
+		artClass: "",
+	},
+	{
+		number: "05",
+		category: "heritage",
+		type: "FAITH · DANCE · DEVOTION",
+		name: "Sinulog de Kabankalan",
+		description:
+			"A community celebration of faith, expressed through the energy and rhythm of Sinulog.",
+		image: "/images/sinulog.jpg",
+		alt: "",
+		href: "#sinulog-de-kabankalan",
+		linkLabel: "Read about Sinulog de Kabankalan",
+		mark: "S",
+		artLabel: "FAITH · DANCE · DEVOTION",
+		artClass: "heritage-art--sinulog",
+	},
+	{
+		number: "06",
+		category: "heritage",
+		type: "CULTURE · COMMUNITY · JOY",
+		name: "Udyakan Festival",
+		description:
+			"Discover local culture and community spirit at Kabankalan’s Udyakan Festival.",
+		image: "/images/udyakan.jpg",
+		alt: "",
+		href: "#udyakan-festival",
+		linkLabel: "Read about Udyakan Festival",
+		mark: "U",
+		artLabel: "CULTURE · COMMUNITY · JOY",
+		artClass: "heritage-art--udyakan",
+	},
+];
+
+const featuredHighlights = places
+	.filter((place) => place.category === "heritage")
+	.slice(0, 3);
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="theme-color" content="#f5efe4" />
+		<meta
+			name="description"
+			content="Find waterfalls, highland escapes, local festivals, and thoughtful travel tips in Kabankalan City, Negros Occidental."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Kabankalan — The Highland & Heritage Guide</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<header class="site-header">
+			<a class="brand" href="#home" aria-label="Kabankalan guide home">
+				<span class="brand-mark" aria-hidden="true">
+					K
+				</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<button
+				class="menu-toggle"
+				type="button"
+				aria-expanded="false"
+				aria-controls="primary-nav"
+			>
+				<span></span>
+				<span></span>
+				<span class="sr-only">Toggle navigation</span>
+			</button>
+			<nav
+				class="primary-nav"
+				id="primary-nav"
+				aria-label="Main navigation"
+			>
+				<a href="#discover">Discover</a>
+				<a href="#places">Places</a>
+				<a href="#festivals">Festivals</a>
+				<a href="#cave-guide">Cave guide</a>
+			</nav>
+			<a class="header-cta" href="#plan">
+				Plan your visit <span aria-hidden="true">↗</span>
+			</a>
+		</header>
+
+		<main>
+			<section class="hero" id="home">
+				<img
+					class="hero-image"
+					src="/images/mag-aso.jpg"
+					alt="A waterfall tumbling through a lush green landscape"
+					fetchpriority="high"
+				/>
+				<div class="hero-shade"></div>
+				<div class="hero-content">
+					<p class="eyebrow hero-eyebrow">
+						<span></span> NEGROS OCCIDENTAL · PHILIPPINES
+					</p>
+					<h1>
+						Kabankalan
+						<br />
+						<em>City</em>
+					</h1>
+					<p class="hero-description">
+						Highland heritage and festival spirit.
+					</p>
+					<div class="hero-actions">
+						<a class="button button-light" href="#places">
+							Explore highlights <span aria-hidden="true">↓</span>
+						</a>
+					</div>
+				</div>
+				<div class="hero-caption">
+					<span>10°16' N &nbsp; 122°49' E</span>
+					<span>NEGROS OCCIDENTAL, PHILIPPINES</span>
+				</div>
+				<a
+					class="hero-scroll"
+					href="#discover"
+					aria-label="Scroll to discover"
+				>
+					↓
+				</a>
+			</section>
+
+			<section class="intro section-wrap" id="discover">
+				<div class="intro-kicker">
+					<span class="section-number">01</span>
+					<span>DESTINATION OVERVIEW</span>
+				</div>
+				<div class="intro-copy">
+					<h2>
+						Meet the heart of southern <em>Negros.</em>
+					</h2>
+					<div class="intro-aside">
+						<p>
+							Kabankalan City brings together welcoming
+							communities, highland scenery, local heritage, and
+							festivals filled with music and movement. Make it
+							your starting point for discovering Negros
+							Occidental at an unhurried pace.
+						</p>
+						<a class="underlined-link" href="#places">
+							See featured highlights{" "}
+							<span aria-hidden="true">↗</span>
+						</a>
+					</div>
+				</div>
+				<div class="intro-stats" aria-label="Guide highlights">
+					<div>
+						<strong>03</strong>
+						<span>NATURE ESCAPES</span>
+					</div>
+					<div>
+						<strong>01</strong>
+						<span>CITY LANDMARK</span>
+					</div>
+					<div>
+						<strong>02</strong>
+						<span>LOCAL FESTIVALS</span>
+					</div>
+				</div>
+			</section>
+
+			<section class="places-section" id="places">
+				<div class="section-wrap">
+					<div class="section-heading">
+						<div>
+							<div class="intro-kicker">
+								<span class="section-number">02</span>
+								<span>LANDMARKS · FESTIVALS · CULTURE</span>
+							</div>
+							<h2>Featured <em>Highlights</em></h2>
+						</div>
+						<p class="section-lead">
+							Meet three local favorites, from a landmark in the
+							heart of the city to celebrations that bring the
+							community together.
+						</p>
+					</div>
+					<div class="place-grid">
+						{featuredHighlights.map((place) => (
+							<article
+								class="place-card"
+								data-category={place.category}
+							>
+								<div class="place-image-link">
+									{place.image ? (
+										<img
+											src={place.image}
+											alt={place.alt}
+											loading="lazy"
+										/>
+									) : (
+										<div
+											class={`heritage-art ${place.artClass}`}
+											aria-hidden="true"
+										>
+											<span class="heritage-monogram">
+												{place.mark}
+											</span>
+											<span class="heritage-art-caption">
+												{place.artLabel}
+											</span>
+										</div>
+									)}
+									<span class="place-number">
+										{place.number}
+									</span>
+								</div>
+								<div class="place-info">
+									<p class="card-eyebrow">{place.type}</p>
+									<h3>{place.name}</h3>
+									<p>{place.description}</p>
+								</div>
+							</article>
+						))}
+					</div>
+					<p class="map-note">
+						Festival dates and local access details can change.
+						Check current community announcements before visiting.
+					</p>
+				</div>
+			</section>
+
+			<section class="guide-prompt" aria-label="Explore the guide">
+				<div class="section-wrap guide-prompt-inner">
+					<div>
+						<p class="eyebrow">KEEP EXPLORING</p>
+						<h2>There’s more to <em>discover.</em></h2>
+					</div>
+					<nav class="guide-prompt-links" aria-label="More guide sections">
+						<a class="underlined-link" href="#cave-guide">
+							Nature & highlands <span aria-hidden="true">↗</span>
+						</a>
+						<a class="underlined-link" href="#festivals">
+							Festivals & culture <span aria-hidden="true">↗</span>
+						</a>
+					</nav>
+				</div>
+			</section>
+
+			<section class="cave-section" id="cave-guide">
+				<div class="cave-photo">
+					<img
+						src="/images/cave.jpg"
+						alt="Visitors walking along a raised path inside a lit limestone cave"
+						loading="lazy"
+					/>
+					<div class="photo-credit">
+						<span>CAVE INTERIOR · VISITOR WALKWAY</span>
+					</div>
+				</div>
+				<div class="cave-copy">
+					<div class="intro-kicker">
+						<span class="section-number">03</span>
+						<span>THE THOUGHTFUL EXPLORER</span>
+					</div>
+					<h2>
+						Curiosity is good.
+						<br />
+						<em>Going prepared is better.</em>
+					</h2>
+					<p>
+						Planning a cave or highland adventure? Conditions,
+						access, and routes can vary. Start with local knowledge,
+						respect the landscape, and never explore a cave alone.
+					</p>
+					<ul class="cave-checklist">
+						<li>
+							<span>01</span> Ask locally about access, weather,
+							and current conditions.
+						</li>
+						<li>
+							<span>02</span> Go with a qualified local guide;
+							tell someone your plan.
+						</li>
+						<li>
+							<span>03</span> Bring sturdy footwear, water, and a
+							reliable light.
+						</li>
+						<li>
+							<span>04</span> Leave no trace. If conditions feel
+							unsafe, turn back.
+						</li>
+					</ul>
+					<a class="underlined-link" href="#plan">
+						Make a thoughtful plan <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="festivals-section" id="festivals">
+				<div class="section-wrap">
+					<div class="festival-topline">
+						<div class="intro-kicker">
+							<span class="section-number">04</span>
+							<span>WHEN THE CITY COMES ALIVE</span>
+						</div>
+						<p>
+							Bring your dancing feet.
+							<br />
+							Leave room for one more story.
+						</p>
+					</div>
+					<div class="festival-heading">
+						<h2>
+							Made of music.
+							<br />
+							<em>Made of us.</em>
+						</h2>
+						<p>
+							Festivals are more than a date on the calendar.
+							They’re an invitation to experience Kabankalan
+							together.
+						</p>
+					</div>
+					<div class="festival-grid">
+						<article
+							class="festival-card sinulog-card"
+							id="sinulog-de-kabankalan"
+						>
+							<div class="festival-watermark" aria-hidden="true">
+								S
+							</div>
+							<p class="card-eyebrow">FAITH · DANCE · DEVOTION</p>
+							<h3>
+								Sinulog de
+								<br />
+								Kabankalan
+							</h3>
+							<p>
+								A celebration of faith and community, carried
+								through the energy and rhythm of Sinulog.
+							</p>
+							<span class="festival-tag">
+								A CITY IN CELEBRATION
+							</span>
+						</article>
+						<article
+							class="festival-card udyakan-card"
+							id="udyakan-festival"
+						>
+							<div class="festival-watermark" aria-hidden="true">
+								U
+							</div>
+							<p class="card-eyebrow">
+								CULTURE · COMMUNITY · JOY
+							</p>
+							<h3>
+								Udyakan
+								<br />
+								Festival
+							</h3>
+							<p>
+								Get to know the city through its local culture,
+								gathering spirit, and love of a good
+								celebration.
+							</p>
+							<span class="festival-tag">
+								COME JOIN THE GATHERING
+							</span>
+						</article>
+					</div>
+					<p class="festival-note">
+						Festival dates and activities may change each year.
+						Check official local announcements before travelling.
+					</p>
+				</div>
+			</section>
+
+			<section class="plan-section" id="plan">
+				<div class="plan-art" aria-hidden="true">
+					<span>
+						Negros
+						<br />
+						is calling.
+					</span>
+				</div>
+				<div class="plan-copy">
+					<p class="eyebrow">
+						<span></span> YOUR NEXT GOOD STORY STARTS HERE
+					</p>
+					<h2>
+						Make a little
+						<br />
+						<em>room to wander.</em>
+					</h2>
+					<p>
+						Save the places that catch your eye, check the local
+						conditions, and give yourself time to take the scenic
+						route.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="brand footer-brand" href="#home">
+				<span class="brand-mark" aria-hidden="true">
+					K
+				</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<p>
+				A little field guide to the places, people, and celebrations of
+				Kabankalan City.
+			</p>
+			<a class="back-top" href="#home">
+				BACK TO TOP ↑
+			</a>
+			<span class="footer-end">TRAVEL SLOW. LEAVE IT BEAUTIFUL.</span>
+		</footer>
 	</body>
 </html>
+
+<script>
+	const menuToggle =
+		document.querySelector<HTMLButtonElement>(".menu-toggle");
+	const navigation = document.querySelector<HTMLElement>(".primary-nav");
+
+	menuToggle?.addEventListener("click", () => {
+		const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+		menuToggle.setAttribute("aria-expanded", String(!expanded));
+		navigation?.classList.toggle("is-open", !expanded);
+	});
+
+	navigation?.querySelectorAll("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			menuToggle?.setAttribute("aria-expanded", "false");
+			navigation.classList.remove("is-open");
+		});
+	});
+</script>
+
+<style>
+	:root {
+		--paper: #f5efe4;
+		--ink: #34251e;
+		--muted: #806f61;
+		--indigo: #343452;
+		--ochre: #c58a45;
+		--line: #e2d6c7;
+		--serif: Georgia, "Times New Roman", serif;
+		--sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		font-family: var(--sans);
+		color: var(--ink);
+		background: var(--paper);
+		scroll-behavior: smooth;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+	body {
+		margin: 0;
+		min-width: 320px;
+	}
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+	button {
+		font: inherit;
+	}
+	::selection {
+		color: var(--ink);
+		background: var(--ochre);
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.site-header {
+		height: 82px;
+		padding: 0 6.1%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: var(--paper);
+		position: relative;
+		z-index: 5;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+	}
+	.brand-mark {
+		width: 37px;
+		height: 37px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #9a8876;
+		border-radius: 50%;
+		font-family: var(--serif);
+		font-size: 21px;
+		font-style: italic;
+	}
+	.brand-copy {
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.14em;
+	}
+	.brand-copy span {
+		display: block;
+		padding-top: 4px;
+		color: var(--muted);
+		font-size: 8px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+	}
+	.primary-nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(24px, 3.2vw, 52px);
+	}
+	.primary-nav a,
+	.header-cta {
+		font-size: 11px;
+		font-weight: 600;
+	}
+	.primary-nav a {
+		transition: color 0.2s ease;
+	}
+	.primary-nav a:hover,
+	.underlined-link:hover {
+		color: #98662f;
+	}
+	.header-cta {
+		padding: 12px 17px;
+		border: 1px solid #cbbba8;
+		border-radius: 2px;
+	}
+	.header-cta span {
+		padding-left: 10px;
+	}
+	.menu-toggle {
+		display: none;
+	}
+
+	.hero {
+		height: min(690px, 76vw);
+		min-height: 570px;
+		position: relative;
+		overflow: hidden;
+		color: white;
+		background: #383342;
+	}
+	.hero-image,
+	.hero-shade {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+	.hero-image {
+		object-fit: cover;
+		object-position: center 54%;
+	}
+	.hero-shade {
+		background:
+			linear-gradient(
+				90deg,
+				rgba(37, 29, 34, 0.73) 0%,
+				rgba(37, 29, 34, 0.39) 45%,
+				rgba(37, 29, 34, 0.05) 100%
+			),
+			linear-gradient(0deg, rgba(30, 25, 34, 0.35), transparent 30%);
+	}
+	.hero-content {
+		position: absolute;
+		top: 50%;
+		left: 12.2%;
+		width: min(700px, 78%);
+		transform: translateY(-48%);
+	}
+	.eyebrow,
+	.intro-kicker,
+	.card-eyebrow,
+	.filter-label,
+	.festival-tag,
+	.hero-caption,
+	.photo-label,
+	.footer-end,
+	.back-top {
+		font-size: 9px;
+		font-weight: 650;
+		letter-spacing: 0.17em;
+	}
+	.hero-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0 0 24px;
+		color: #f4ede2;
+	}
+	.hero-eyebrow span,
+	.plan-copy .eyebrow span {
+		width: 6px;
+		height: 6px;
+		display: inline-block;
+		border-radius: 50%;
+		background: var(--ochre);
+	}
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+	.hero h1 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(74px, 9.3vw, 120px);
+		font-weight: 400;
+		line-height: 0.9;
+		letter-spacing: -0.075em;
+	}
+	h1 em,
+	h2 em {
+		font-weight: 400;
+	}
+	.hero h1 em {
+		color: var(--ochre);
+	}
+	.hero-description {
+		width: 365px;
+		max-width: 100%;
+		margin: 25px 0 27px;
+		color: rgba(255, 255, 255, 0.82);
+		font-size: 13px;
+		line-height: 1.8;
+	}
+	.hero-actions {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+	}
+	.button {
+		display: inline-flex;
+		min-height: 47px;
+		align-items: center;
+		justify-content: center;
+		gap: 28px;
+		padding: 0 19px;
+		font-size: 10px;
+		font-weight: 650;
+		transition:
+			transform 0.2s ease,
+			background 0.2s ease;
+	}
+	.button:hover {
+		transform: translateY(-2px);
+	}
+	.button-light {
+		color: var(--ink);
+		background: var(--paper);
+	}
+	.button-light:hover {
+		background: var(--ochre);
+	}
+	.hero-text-link {
+		color: white;
+		font-size: 10px;
+	}
+	.hero-text-link span {
+		padding-left: 7px;
+	}
+	.hero-caption {
+		position: absolute;
+		right: 6.1%;
+		bottom: 29px;
+		left: 6.1%;
+		display: flex;
+		justify-content: space-between;
+		color: rgba(255, 255, 255, 0.73);
+		font-size: 8px;
+	}
+	.hero-scroll {
+		position: absolute;
+		right: 50%;
+		bottom: -1px;
+		width: 41px;
+		height: 41px;
+		display: grid;
+		place-items: center;
+		color: var(--ink);
+		background: var(--paper);
+		border-radius: 50% 50% 0 0;
+		transform: translateX(50%);
+	}
+
+	.section-wrap {
+		width: min(1120px, 86%);
+		margin: 0 auto;
+	}
+	.intro {
+		padding-top: 116px;
+		padding-bottom: 110px;
+	}
+	.intro-kicker {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		color: var(--muted);
+		font-size: 8px;
+	}
+	.section-number {
+		color: #a87535;
+	}
+	.intro-copy {
+		display: grid;
+		grid-template-columns: 1fr 0.54fr;
+		align-items: end;
+		gap: 10%;
+		margin-top: 32px;
+	}
+	.intro-copy h2,
+	.section-heading h2,
+	.cave-copy h2,
+	.festival-heading h2,
+	.plan-copy h2 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(43px, 5.2vw, 70px);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -0.055em;
+	}
+	.intro-copy h2 {
+		max-width: 580px;
+	}
+	.intro-copy h2 em,
+	.section-heading h2 em,
+	.cave-copy h2 em,
+	.festival-heading h2 em,
+	.plan-copy h2 em {
+		color: #a87535;
+	}
+	.intro-aside p {
+		margin-bottom: 18px;
+		color: #74665a;
+		font-size: 12px;
+		line-height: 1.85;
+	}
+	.underlined-link {
+		display: inline-block;
+		padding-bottom: 7px;
+		border-bottom: 1px solid #baa58b;
+		font-size: 10px;
+		font-weight: 650;
+		transition: color 0.2s ease;
+	}
+	.underlined-link span {
+		padding-left: 11px;
+	}
+	.intro-stats {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		margin-top: 77px;
+		padding-top: 23px;
+		border-top: 1px solid var(--line);
+	}
+	.intro-stats div {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+	.intro-stats strong {
+		font-family: var(--serif);
+		font-size: 27px;
+		font-weight: 400;
+	}
+	.intro-stats span {
+		color: var(--muted);
+		font-size: 8px;
+		letter-spacing: 0.13em;
+	}
+
+	.places-section {
+		padding: 96px 0 99px;
+		background: #efe7db;
+	}
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 50px;
+	}
+	.section-heading h2 {
+		margin-top: 26px;
+	}
+	.section-lead {
+		width: 270px;
+		margin: 0 0 4px;
+		color: #74665a;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+	.filter-row {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		margin: 37px 0 23px;
+	}
+	.filter-label {
+		margin-right: auto;
+		color: var(--muted);
+		font-size: 8px;
+	}
+	.filter-button {
+		padding: 9px 13px;
+		border: 1px solid #d5c7b5;
+		border-radius: 30px;
+		color: #6d5e51;
+		background: transparent;
+		font-size: 9px;
+		cursor: pointer;
+		transition:
+			background 0.2s,
+			color 0.2s,
+			border-color 0.2s;
+	}
+	.filter-button:hover,
+	.filter-button.is-active {
+		color: white;
+		border-color: var(--indigo);
+		background: var(--indigo);
+	}
+	.place-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 21px;
+	}
+	.place-card[hidden] {
+		display: none;
+	}
+	.place-image-link {
+		height: 285px;
+		display: block;
+		position: relative;
+		overflow: hidden;
+		background: #d2c2aa;
+	}
+	.place-image-link img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.place-image-link:hover img {
+		transform: scale(1.045);
+	}
+	.place-image-link:hover .heritage-art {
+		filter: brightness(0.95);
+	}
+	.heritage-art {
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		transition: filter 0.3s ease;
+	}
+	.heritage-art::before {
+		position: absolute;
+		inset: 23px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50%;
+		content: "";
+	}
+	.heritage-art::after {
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(
+			45deg,
+			transparent 0 27px,
+			rgba(255, 255, 255, 0.1) 28px 29px
+		);
+		content: "";
+	}
+	.heritage-art--sinulog {
+		color: var(--ink);
+		background: linear-gradient(140deg, #d09a53, #b46f35 55%, #76473a);
+	}
+	.heritage-art--udyakan {
+		color: var(--paper);
+		background: linear-gradient(140deg, #66658a, #41415f 58%, #323249);
+	}
+	.heritage-monogram {
+		position: relative;
+		z-index: 1;
+		color: rgba(255, 255, 255, 0.66);
+		font-family: var(--serif);
+		font-size: 146px;
+		font-style: italic;
+		line-height: 0.7;
+	}
+	.heritage-art--sinulog .heritage-monogram {
+		color: rgba(52, 37, 30, 0.24);
+	}
+	.heritage-art-caption {
+		position: absolute;
+		z-index: 1;
+		bottom: 25px;
+		left: 20px;
+		color: inherit;
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.16em;
+	}
+	.place-number,
+	.image-arrow {
+		position: absolute;
+		top: 13px;
+		display: grid;
+		place-items: center;
+		color: var(--ink);
+		background: var(--paper);
+	}
+	.place-number {
+		left: 13px;
+		width: 31px;
+		height: 31px;
+		border-radius: 50%;
+		font-size: 9px;
+	}
+	.image-arrow {
+		right: 13px;
+		width: 31px;
+		height: 31px;
+		border-radius: 50%;
+		font-size: 13px;
+	}
+	.place-info {
+		padding-top: 18px;
+	}
+	.card-eyebrow {
+		margin-bottom: 9px;
+		color: #a87535;
+		font-size: 8px;
+	}
+	.place-info h3 {
+		margin-bottom: 8px;
+		font-family: var(--serif);
+		font-size: 25px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+	.place-info > p:last-child {
+		max-width: 310px;
+		margin: 0;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+	.map-note,
+	.festival-note {
+		margin: 26px 0 0;
+		color: #897a6b;
+		font-size: 9px;
+	}
+
+	.guide-prompt {
+		padding: 55px 0;
+		border-bottom: 1px solid var(--line);
+		background: var(--paper);
+	}
+	.guide-prompt-inner,
+	.guide-prompt-links {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 28px;
+	}
+	.guide-prompt .eyebrow {
+		margin-bottom: 11px;
+		color: var(--muted);
+	}
+	.guide-prompt h2 {
+		margin: 0;
+		font-family: var(--serif);
+		font-size: clamp(32px, 4vw, 48px);
+		font-weight: 400;
+		letter-spacing: -0.05em;
+	}
+	.guide-prompt h2 em {
+		color: #a87535;
+		font-weight: 400;
+	}
+	.guide-prompt-links {
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 20px;
+	}
+
+	.cave-section {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: 620px;
+		background: #e9dfd0;
+	}
+	.cave-photo {
+		position: relative;
+		min-height: 620px;
+		overflow: hidden;
+		background: #403640;
+	}
+	.cave-photo img {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		inset: 0;
+		object-fit: cover;
+	}
+	.cave-photo::after {
+		position: absolute;
+		inset: 40% 0 0;
+		content: "";
+		background: linear-gradient(transparent, rgba(15, 27, 19, 0.35));
+	}
+	.photo-credit {
+		position: absolute;
+		z-index: 1;
+		bottom: 25px;
+		left: 8%;
+		display: grid;
+		gap: 7px;
+		color: white;
+		font-size: 7px;
+		font-weight: 650;
+		letter-spacing: 0.14em;
+	}
+	.photo-credit a {
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+	.cave-copy {
+		width: min(500px, 82%);
+		align-self: center;
+		justify-self: center;
+		padding: 72px 0;
+	}
+	.cave-copy h2 {
+		margin: 28px 0 18px;
+		font-size: clamp(39px, 4vw, 54px);
+	}
+	.cave-copy > p {
+		max-width: 420px;
+		margin-bottom: 23px;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.85;
+	}
+	.cave-checklist {
+		display: grid;
+		gap: 0;
+		margin: 0 0 25px;
+		padding: 0;
+		list-style: none;
+	}
+	.cave-checklist li {
+		display: flex;
+		gap: 12px;
+		padding: 12px 0;
+		border-top: 1px solid #d5c7b5;
+		color: #514136;
+		font-size: 10px;
+		line-height: 1.6;
+	}
+	.cave-checklist li span {
+		flex: 0 0 20px;
+		color: #a87535;
+		font-size: 8px;
+	}
+
+	.festivals-section {
+		padding: 101px 0 104px;
+		background: var(--indigo);
+		color: var(--paper);
+	}
+	.festival-topline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.festival-topline .intro-kicker {
+		color: #d1cedd;
+	}
+	.festival-topline .section-number {
+		color: var(--ochre);
+	}
+	.festival-topline > p {
+		margin: 0;
+		color: #ded9e3;
+		font-family: var(--serif);
+		font-size: 18px;
+		font-style: italic;
+		line-height: 1.4;
+	}
+	.festival-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 45px;
+		margin: 40px 0 39px;
+	}
+	.festival-heading h2 {
+		font-size: clamp(49px, 5.5vw, 73px);
+	}
+	.festival-heading h2 em {
+		color: var(--ochre);
+	}
+	.festival-heading > p {
+		width: 290px;
+		margin: 0 0 4px;
+		color: #d7d3e0;
+		font-size: 11px;
+		line-height: 1.9;
+	}
+	.festival-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 17px;
+	}
+	.festival-card {
+		min-height: 310px;
+		position: relative;
+		overflow: hidden;
+		padding: 30px 32px;
+	}
+	.sinulog-card {
+		color: var(--ink);
+		background: var(--ochre);
+	}
+	.udyakan-card {
+		color: var(--paper);
+		background: #565674;
+	}
+	.festival-card .card-eyebrow,
+	.festival-card h3,
+	.festival-card > p:not(.card-eyebrow) {
+		position: relative;
+		z-index: 1;
+	}
+	.festival-card .card-eyebrow {
+		color: inherit;
+		opacity: 0.7;
+	}
+	.festival-card h3 {
+		margin: 31px 0 12px;
+		font-family: var(--serif);
+		font-size: 42px;
+		font-weight: 400;
+		line-height: 1.02;
+		letter-spacing: -0.04em;
+	}
+	.festival-card > p:not(.card-eyebrow) {
+		max-width: 340px;
+		margin-bottom: 0;
+		font-size: 10px;
+		line-height: 1.8;
+		opacity: 0.8;
+	}
+	.festival-watermark {
+		position: absolute;
+		top: -69px;
+		right: 5px;
+		font-family: var(--serif);
+		font-size: 270px;
+		line-height: 1;
+		opacity: 0.08;
+	}
+	.festival-tag {
+		position: absolute;
+		right: 30px;
+		bottom: 28px;
+		font-size: 7px;
+		opacity: 0.68;
+	}
+	.festival-note {
+		color: #d1cedd;
+	}
+
+	.plan-section {
+		min-height: 480px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		background: var(--paper);
+	}
+	.plan-art {
+		display: grid;
+		place-items: center;
+		min-height: 480px;
+		color: white;
+		background:
+			linear-gradient(0deg, rgba(42, 33, 38, 0.3), rgba(42, 33, 38, 0.3)),
+			url("/images/plan.jpg") center 53% / cover;
+	}
+	.plan-art span {
+		font-family: var(--serif);
+		font-size: clamp(48px, 7vw, 88px);
+		font-style: italic;
+		line-height: 0.93;
+		letter-spacing: -0.055em;
+		text-align: center;
+	}
+	.plan-copy {
+		width: min(470px, 80%);
+		align-self: center;
+		justify-self: center;
+		padding: 70px 0;
+	}
+	.plan-copy .eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		margin-bottom: 26px;
+		color: var(--muted);
+		font-size: 8px;
+	}
+	.plan-copy h2 {
+		font-size: clamp(46px, 5vw, 66px);
+	}
+	.plan-copy > p:not(.eyebrow) {
+		max-width: 360px;
+		margin: 17px 0 23px;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.9;
+	}
+	.button-dark {
+		color: white;
+		background: var(--indigo);
+	}
+	.button-dark:hover {
+		background: #4a496b;
+	}
+
+	.site-footer {
+		min-height: 117px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 20px;
+		padding: 25px 6.1%;
+		border-top: 1px solid var(--line);
+	}
+	.footer-brand .brand-mark {
+		width: 32px;
+		height: 32px;
+		font-size: 18px;
+	}
+	.footer-brand .brand-copy {
+		font-size: 9px;
+	}
+	.footer-brand .brand-copy span {
+		font-size: 7px;
+	}
+	.site-footer > p {
+		max-width: 230px;
+		margin: 0;
+		color: var(--muted);
+		font-size: 9px;
+		line-height: 1.7;
+	}
+	.back-top,
+	.footer-end {
+		color: #6d5e51;
+		font-size: 8px;
+	}
+
+	@media (min-width: 1500px) {
+		.hero {
+			height: 760px;
+		}
+	}
+	@media (max-width: 800px) {
+		.site-header {
+			height: 72px;
+			padding: 0 5%;
+		}
+		.primary-nav {
+			gap: 17px;
+		}
+		.primary-nav a {
+			font-size: 10px;
+		}
+		.header-cta {
+			padding: 10px;
+			font-size: 9px;
+		}
+		.hero {
+			min-height: 570px;
+			height: 72vh;
+			max-height: 720px;
+		}
+		.hero-content {
+			left: 8%;
+		}
+		.section-wrap {
+			width: 88%;
+		}
+		.intro {
+			padding: 85px 0;
+		}
+		.intro-copy {
+			grid-template-columns: 1fr 0.7fr;
+			gap: 6%;
+		}
+		.intro-copy h2 {
+			font-size: 51px;
+		}
+		.place-image-link {
+			height: 230px;
+		}
+		.place-info h3 {
+			font-size: 21px;
+		}
+		.cave-section,
+		.plan-section {
+			grid-template-columns: 1fr 1fr;
+		}
+		.cave-photo {
+			min-height: 570px;
+		}
+		.cave-copy {
+			width: 86%;
+		}
+		.cave-copy h2 {
+			font-size: 39px;
+		}
+		.festival-card {
+			padding: 26px 23px;
+		}
+		.festival-card h3 {
+			font-size: 36px;
+		}
+		.festival-tag {
+			right: 18px;
+			font-size: 6px;
+		}
+		.site-footer {
+			padding-right: 5%;
+			padding-left: 5%;
+		}
+	}
+	@media (max-width: 600px) {
+		.site-header {
+			height: 68px;
+		}
+		.brand-mark {
+			width: 33px;
+			height: 33px;
+		}
+		.brand-copy {
+			font-size: 10px;
+		}
+		.menu-toggle {
+			width: 38px;
+			height: 38px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			gap: 5px;
+			padding: 8px;
+			border: 1px solid var(--line);
+			background: transparent;
+			cursor: pointer;
+		}
+		.menu-toggle > span:not(.sr-only) {
+			width: 100%;
+			height: 1px;
+			background: var(--ink);
+		}
+		.primary-nav {
+			position: absolute;
+			top: 68px;
+			right: 0;
+			left: 0;
+			display: none;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0;
+			padding: 8px 6% 14px;
+			background: var(--paper);
+			border-top: 1px solid var(--line);
+		}
+		.primary-nav.is-open {
+			display: flex;
+		}
+		.primary-nav a {
+			padding: 13px 0;
+			border-bottom: 1px solid var(--line);
+			font-size: 12px;
+		}
+		.header-cta {
+			display: none;
+		}
+		.hero {
+			height: 76svh;
+			min-height: 590px;
+			max-height: 760px;
+		}
+		.hero-image {
+			object-position: 57% center;
+		}
+		.hero-shade {
+			background:
+				linear-gradient(
+					90deg,
+					rgba(37, 29, 34, 0.68),
+					rgba(37, 29, 34, 0.1)
+				),
+				linear-gradient(0deg, rgba(30, 25, 34, 0.42), transparent 42%);
+		}
+		.hero-content {
+			top: 47%;
+			left: 7%;
+			width: 88%;
+		}
+		.hero-eyebrow {
+			margin-bottom: 22px;
+			font-size: 8px;
+		}
+		.hero h1 {
+			font-size: clamp(54px, 15vw, 82px);
+		}
+		.hero-description {
+			max-width: 310px;
+			font-size: 12px;
+		}
+		.hero-actions {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 18px;
+		}
+		.hero-caption {
+			right: 7%;
+			left: 7%;
+			font-size: 6px;
+			letter-spacing: 0.12em;
+		}
+		.section-wrap {
+			width: 86%;
+		}
+		.intro {
+			padding: 73px 0 69px;
+		}
+		.intro-copy {
+			grid-template-columns: 1fr;
+			gap: 21px;
+			margin-top: 25px;
+		}
+		.intro-copy h2,
+		.section-heading h2 {
+			font-size: 49px;
+		}
+		.intro-aside p {
+			font-size: 11px;
+		}
+		.intro-stats {
+			gap: 12px;
+			margin-top: 42px;
+			padding-top: 20px;
+		}
+		.intro-stats div {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 4px;
+		}
+		.intro-stats strong {
+			font-size: 24px;
+		}
+		.intro-stats span {
+			font-size: 6px;
+			line-height: 1.6;
+		}
+		.guide-prompt {
+			padding: 38px 0;
+		}
+		.guide-prompt-inner {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 20px;
+		}
+		.guide-prompt-links {
+			justify-content: flex-start;
+			gap: 18px;
+		}
+		.places-section {
+			padding: 72px 0 68px;
+		}
+		.section-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 15px;
+		}
+		.section-heading h2 {
+			margin-top: 23px;
+		}
+		.section-lead {
+			width: auto;
+			max-width: 330px;
+		}
+		.filter-row {
+			flex-wrap: wrap;
+			gap: 7px;
+			margin: 29px 0 19px;
+		}
+		.filter-label {
+			width: 100%;
+			margin-bottom: 5px;
+		}
+		.filter-button {
+			padding: 8px 10px;
+			font-size: 8px;
+		}
+		.place-grid {
+			grid-template-columns: 1fr;
+			gap: 27px;
+		}
+		.place-image-link {
+			height: 265px;
+		}
+		.place-info {
+			padding-top: 14px;
+		}
+		.place-info h3 {
+			font-size: 25px;
+		}
+		.cave-section {
+			grid-template-columns: 1fr;
+		}
+		.cave-photo {
+			min-height: 360px;
+		}
+		.cave-copy {
+			width: 86%;
+			padding: 57px 0 65px;
+		}
+		.cave-copy h2 {
+			font-size: 43px;
+		}
+		.cave-copy > p {
+			font-size: 11px;
+		}
+		.festivals-section {
+			padding: 72px 0 69px;
+		}
+		.festival-topline {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 20px;
+		}
+		.festival-topline > p {
+			font-size: 16px;
+		}
+		.festival-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 14px;
+			margin: 30px 0 27px;
+		}
+		.festival-heading h2 {
+			font-size: 56px;
+		}
+		.festival-heading > p {
+			width: auto;
+		}
+		.festival-grid {
+			grid-template-columns: 1fr;
+			gap: 12px;
+		}
+		.festival-card {
+			min-height: 283px;
+			padding: 25px 24px;
+		}
+		.festival-card h3 {
+			margin-top: 28px;
+			font-size: 39px;
+		}
+		.festival-tag {
+			right: 20px;
+			bottom: 24px;
+		}
+		.festival-note {
+			line-height: 1.7;
+		}
+		.plan-section {
+			grid-template-columns: 1fr;
+		}
+		.plan-art {
+			min-height: 330px;
+		}
+		.plan-copy {
+			width: 86%;
+			padding: 55px 0 62px;
+		}
+		.plan-copy h2 {
+			font-size: 54px;
+		}
+		.site-footer {
+			min-height: auto;
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 18px 10px;
+			padding: 25px 7%;
+		}
+		.site-footer > p {
+			grid-column: 1 / -1;
+			grid-row: 2;
+		}
+		.back-top {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.footer-end {
+			grid-column: 1 / -1;
+			font-size: 7px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:root {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>
