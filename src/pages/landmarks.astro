@@ -1,0 +1,597 @@
+---
+interface Landmark {
+	number: string;
+	type: string;
+	name: string;
+	description: string;
+	image?: string;
+	alt?: string;
+	mark?: string;
+	artLabel?: string;
+	artClass?: string;
+}
+
+const landmarks: Landmark[] = [
+	{
+		number: "01",
+		type: "NATURE · WATERFALL",
+		name: "Mag-aso Falls",
+		description:
+			"A refreshing highland waterfall known for its clear spray and cool, green surroundings.",
+		image: "/images/mag-aso.jpg",
+		alt: "Mag-aso Falls surrounded by lush greenery",
+	},
+	{
+		number: "02",
+		type: "HIGHLANDS · RESORT",
+		name: "Balicaocao Highland Resort",
+		description:
+			"Take the road uphill for open-air views, a change of pace, and a little room to breathe.",
+		image: "/images/balicaocao.jpg",
+		alt: "Layered highland views beneath a soft morning sky",
+	},
+	{
+		number: "03",
+		type: "HERITAGE · CITY",
+		name: "St. Francis Xavier Cathedral",
+		description:
+			"A city landmark and a place to pause in the heart of Kabankalan.",
+		image: "/images/cathedral.jpg",
+		alt: "The historic St. Francis Xavier Cathedral",
+	},
+	{
+		number: "04",
+		type: "COMMUNITY · LANDMARK",
+		name: "Kabankalan City Plaza",
+		description:
+			"The city's welcoming public heart, where community life and local events come together.",
+		image: "/images/plaza.jpg",
+		alt: "Kabankalan City Plaza illuminated with festive lights at night",
+	},
+	{
+		number: "05",
+		type: "FAITH · DANCE · DEVOTION",
+		name: "Sinulog de Kabankalan",
+		description:
+			"A community celebration of faith, expressed through the energy and rhythm of Sinulog.",
+		image: "/images/sinulog.jpg",
+		alt: "Sinulog de Kabankalan celebration",
+	},
+	{
+		number: "06",
+		type: "CULTURE · COMMUNITY · JOY",
+		name: "Udyakan Festival",
+		description:
+			"Discover local culture and community spirit at Kabankalan's Udyakan Festival.",
+		image: "/images/udyakan.jpg",
+		alt: "Udyakan Festival dancers performing in colorful costumes",
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f5efe4" />
+		<meta
+			name="description"
+			content="Explore Kabankalan's heritage, landmarks, highland scenery, and natural attractions."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Heritage &amp; Landmarks | Kabankalan</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Kabankalan guide home">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/#discover">Discover</a>
+				<a href="/festivals/">Festivals</a>
+				<a href="/visit/">Visitor guide</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-banner">
+				<div class="banner-content">
+					<p class="eyebrow">
+						<span aria-hidden="true"></span> KABANKALAN CITY ·
+						NEGROS OCCIDENTAL
+					</p>
+					<h1>Heritage &amp; <em>Landmarks</em></h1>
+					<p class="banner-description">
+						From highland views and waterfalls to city heritage and
+						lively traditions, find a place to make your own.
+					</p>
+					<a class="banner-button" href="#catalog">
+						Browse the collection <span aria-hidden="true">↓</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="catalog" id="catalog">
+				<div class="catalog-heading">
+					<div>
+						<p class="eyebrow">A FIELD GUIDE TO THE CITY</p>
+						<h2>Places with a story.</h2>
+					</div>
+					<p class="catalog-intro">
+						Explore nature escapes, local landmarks, and cultural
+						celebrations around Kabankalan.
+					</p>
+				</div>
+
+				<div class="catalog-grid">
+					{landmarks.map((landmark) => (
+						<article class="place-card">
+							<div class="place-image">
+								{landmark.image ? (
+									<img
+										src={landmark.image}
+										alt={landmark.alt ?? ""}
+										loading="lazy"
+									/>
+								) : (
+									<div
+										class={`landmark-art ${landmark.artClass ?? ""}`}
+										aria-hidden="true"
+									>
+										<span class="art-monogram">
+											{landmark.mark}
+										</span>
+										<span class="art-caption">
+											{landmark.artLabel}
+										</span>
+									</div>
+								)}
+								<span class="place-number">
+									{landmark.number}
+								</span>
+							</div>
+							<div class="place-details">
+								<p class="place-type">{landmark.type}</p>
+								<h3>{landmark.name}</h3>
+								<p class="place-description">
+									{landmark.description}
+								</p>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="brand footer-brand" href="/">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<p>
+				A little field guide to the places, people, and celebrations of
+				Kabankalan City.
+			</p>
+			<a class="back-home" href="/">BACK TO HOME ↑</a>
+		</footer>
+	</body>
+</html>
+
+<style>
+	:root {
+		--paper: #f5efe4;
+		--ink: #34251e;
+		--muted: #806f61;
+		--ochre: #c58a45;
+		--line: #e2d6c7;
+		--serif: Georgia, "Times New Roman", serif;
+		--sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		font-family: var(--sans);
+		color: var(--ink);
+		background: var(--paper);
+		scroll-behavior: smooth;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		min-width: 320px;
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.site-header {
+		min-height: 82px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 0 6.1%;
+		background: var(--paper);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+	}
+
+	.brand-mark {
+		width: 37px;
+		height: 37px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #9a8876;
+		border-radius: 50%;
+		font-family: var(--serif);
+		font-size: 21px;
+		font-style: italic;
+	}
+
+	.brand-copy {
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.14em;
+	}
+
+	.brand-copy span {
+		display: block;
+		padding-top: 4px;
+		color: var(--muted);
+		font-size: 8px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+	}
+
+	.site-header nav {
+		display: flex;
+		gap: clamp(20px, 3vw, 42px);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.site-header nav a:hover,
+	.back-home:hover {
+		color: #98662f;
+	}
+
+	.page-banner {
+		min-height: 440px;
+		position: relative;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		padding: 72px 10%;
+		color: white;
+		background:
+			linear-gradient(90deg, rgba(37, 29, 34, 0.78), rgba(37, 29, 34, 0.2)),
+			url("/images/balicaocao.jpg") center 48% / cover;
+	}
+
+	.banner-content {
+		width: min(680px, 100%);
+		position: relative;
+	}
+
+	.eyebrow {
+		margin: 0 0 20px;
+		font-size: 9px;
+		font-weight: 650;
+		letter-spacing: 0.17em;
+	}
+
+	.banner-content .eyebrow span {
+		width: 6px;
+		height: 6px;
+		display: inline-block;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--ochre);
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		font-family: var(--serif);
+		font-size: clamp(54px, 8vw, 100px);
+		font-weight: 400;
+		line-height: 0.98;
+		letter-spacing: -0.065em;
+	}
+
+	h1 em {
+		color: var(--ochre);
+		font-weight: 400;
+	}
+
+	.banner-description {
+		max-width: 480px;
+		margin-bottom: 25px;
+		color: rgba(255, 255, 255, 0.84);
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.banner-button {
+		min-height: 46px;
+		display: inline-flex;
+		align-items: center;
+		gap: 28px;
+		padding: 0 18px;
+		color: var(--ink);
+		background: var(--paper);
+		font-size: 10px;
+		font-weight: 650;
+	}
+
+	.banner-button:hover {
+		background: var(--ochre);
+	}
+
+	.catalog {
+		width: min(1120px, 86%);
+		margin: 0 auto;
+		padding: 88px 0 104px;
+	}
+
+	.catalog-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 40px;
+		margin-bottom: 38px;
+	}
+
+	.catalog-heading .eyebrow {
+		margin-bottom: 14px;
+		color: var(--muted);
+		font-size: 8px;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: var(--serif);
+		font-size: clamp(40px, 5vw, 62px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+	}
+
+	.catalog-intro {
+		width: min(330px, 40%);
+		margin-bottom: 3px;
+		color: #74665a;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.catalog-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 22px;
+		row-gap: 45px;
+	}
+
+	.place-image {
+		height: 275px;
+		position: relative;
+		overflow: hidden;
+		background: #d2c2aa;
+	}
+
+	.place-image img {
+		width: 100%;
+		height: 100%;
+		display: block;
+		object-fit: cover;
+		transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.place-card:hover .place-image img {
+		transform: scale(1.04);
+	}
+
+	.place-number {
+		width: 34px;
+		height: 34px;
+		position: absolute;
+		top: 13px;
+		left: 13px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--paper);
+		font-size: 9px;
+	}
+
+	.place-details {
+		padding-top: 17px;
+	}
+
+	.place-type {
+		margin-bottom: 8px;
+		color: #a87535;
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.16em;
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		font-family: var(--serif);
+		font-size: 26px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.place-description {
+		max-width: 330px;
+		margin-bottom: 0;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+
+	.landmark-art {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		inset: 0;
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+		color: var(--paper);
+	}
+
+	.landmark-art::before {
+		position: absolute;
+		inset: 22px;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50%;
+		content: "";
+	}
+
+	.art-plaza {
+		background: linear-gradient(140deg, #667768, #424f4e 58%, #323c3e);
+	}
+
+	.art-udyakan {
+		background: linear-gradient(140deg, #66658a, #41415f 58%, #323249);
+	}
+
+	.art-monogram {
+		font-family: var(--serif);
+		font-size: 140px;
+		font-style: italic;
+		line-height: 0.7;
+		opacity: 0.45;
+	}
+
+	.art-caption {
+		position: absolute;
+		bottom: 24px;
+		left: 20px;
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.16em;
+	}
+
+	.site-footer {
+		min-height: 92px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 30px;
+		padding: 20px 6.1%;
+		border-top: 1px solid var(--line);
+	}
+
+	.footer-brand .brand-mark {
+		width: 32px;
+		height: 32px;
+		font-size: 18px;
+	}
+
+	.footer-brand .brand-copy {
+		font-size: 9px;
+	}
+
+	.footer-brand .brand-copy span {
+		font-size: 7px;
+	}
+
+	.site-footer > p {
+		max-width: 320px;
+		margin: 0;
+		color: var(--muted);
+		font-size: 10px;
+		line-height: 1.7;
+	}
+
+	.back-home {
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.15em;
+	}
+
+	@media (max-width: 800px) {
+		.catalog-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.place-image {
+			height: 250px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.site-header {
+			min-height: 68px;
+			padding: 12px 6%;
+		}
+
+		.site-header nav {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px 14px;
+			font-size: 9px;
+		}
+
+		.page-banner {
+			min-height: 410px;
+			padding: 64px 7%;
+			background-position: 58% center;
+		}
+
+		.catalog {
+			width: 86%;
+			padding: 65px 0 75px;
+		}
+
+		.catalog-heading {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 14px;
+			margin-bottom: 28px;
+		}
+
+		.catalog-intro {
+			width: 100%;
+			max-width: 350px;
+		}
+
+		.catalog-grid {
+			grid-template-columns: 1fr;
+			row-gap: 32px;
+		}
+
+		.place-image {
+			height: 270px;
+		}
+
+		.site-footer {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: 16px;
+			padding: 25px 7%;
+		}
+	}
+</style>
