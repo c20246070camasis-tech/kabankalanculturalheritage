@@ -1,0 +1,472 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f5efe4" />
+		<meta
+			name="description"
+			content="Plan your visit to Kabankalan with practical travel information and a tourism inquiry form."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Visitor Guide | Kabankalan</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Kabankalan guide home">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/landmarks/">Landmarks</a>
+				<a href="/festivals/">Festivals</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-banner">
+				<div class="banner-content">
+					<p class="eyebrow">
+						<span aria-hidden="true"></span> PLAN A THOUGHTFUL VISIT
+					</p>
+					<h1>Visitor Guide &amp; <em>Tourism Desk</em></h1>
+					<p class="banner-description">
+						Useful planning notes for getting to Kabankalan,
+						choosing when to visit, and checking details locally.
+					</p>
+					<a class="banner-button" href="#visitor-info">
+						Plan your trip <span aria-hidden="true">↓</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="visitor-info section-wrap" id="visitor-info">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow">BEFORE YOU SET OUT</p>
+						<h2>Good trips start<br />with a little planning.</h2>
+					</div>
+					<p class="section-intro">
+						Transport schedules, weather, event dates, and public
+						office hours can change. Confirm the latest details
+						before travelling.
+					</p>
+				</div>
+
+				<div class="info-grid">
+					<article class="info-card">
+						<span class="info-number">01</span>
+						<h3>How to get there</h3>
+						<p>
+							From Bacolod-Silay Airport, travel to Bacolod City
+							and continue south by bus or van to Kabankalan.
+							Confirm current routes and departure times with
+							transport operators before leaving.
+						</p>
+					</article>
+					<article class="info-card">
+						<span class="info-number">02</span>
+						<h3>When to visit</h3>
+						<p>
+							December through May is generally drier in Negros
+							Occidental. Weather varies; check the forecast and
+							confirm festival dates through official local
+							announcements.
+						</p>
+					</article>
+					<article class="info-card">
+						<span class="info-number">03</span>
+						<h3>Tourism office hours</h3>
+						<p>
+							City government offices commonly keep weekday
+							business hours, often around 8:00 AM–5:00 PM. The
+							tourism desk's current schedule has not been
+							verified; confirm with Kabankalan City Hall before
+							visiting.
+						</p>
+					</article>
+				</div>
+				<p class="info-disclaimer">
+					Travel information is general guidance, not a live schedule.
+					Check current weather, transport, access, and local notices.
+				</p>
+			</section>
+
+			<section class="contact-section" id="contact">
+				<div class="section-wrap contact-layout">
+					<div class="contact-copy">
+						<p class="eyebrow">WE’RE HERE TO HELP YOU PLAN</p>
+						<h2>Ask a question.<br /><em>Share a thought.</em></h2>
+						<p>
+							Use the inquiry form for visit questions or feedback.
+							Online delivery will be available once an official
+							tourism contact or form service is configured.
+						</p>
+					</div>
+					<ContactForm />
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="brand" href="/">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<a class="back-home" href="/">BACK TO HOME ↑</a>
+		</footer>
+	</body>
+</html>
+
+<style>
+	:root {
+		--paper: #f5efe4;
+		--ink: #34251e;
+		--muted: #806f61;
+		--ochre: #c58a45;
+		--line: #e2d6c7;
+		--serif: Georgia, "Times New Roman", serif;
+		--sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		font-family: var(--sans);
+		color: var(--ink);
+		background: var(--paper);
+		scroll-behavior: smooth;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		min-width: 320px;
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.site-header {
+		min-height: 82px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 0 6.1%;
+		background: var(--paper);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+	}
+
+	.brand-mark {
+		width: 37px;
+		height: 37px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #9a8876;
+		border-radius: 50%;
+		font-family: var(--serif);
+		font-size: 21px;
+		font-style: italic;
+	}
+
+	.brand-copy {
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.14em;
+	}
+
+	.brand-copy span {
+		display: block;
+		padding-top: 4px;
+		color: var(--muted);
+		font-size: 8px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+	}
+
+	.site-header nav {
+		display: flex;
+		gap: clamp(20px, 3vw, 42px);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.site-header nav a:hover,
+	.back-home:hover {
+		color: #98662f;
+	}
+
+	.page-banner {
+		min-height: 420px;
+		display: flex;
+		align-items: center;
+		padding: 72px 10%;
+		color: white;
+		background:
+			linear-gradient(90deg, rgba(37, 29, 34, 0.82), rgba(37, 29, 34, 0.25)),
+			url("/images/balicaocao.jpg") center 48% / cover;
+	}
+
+	.banner-content {
+		width: min(660px, 100%);
+	}
+
+	.eyebrow {
+		margin: 0 0 20px;
+		font-size: 9px;
+		font-weight: 650;
+		letter-spacing: 0.17em;
+	}
+
+	.banner-content .eyebrow span {
+		width: 6px;
+		height: 6px;
+		display: inline-block;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--ochre);
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		font-family: var(--serif);
+		font-size: clamp(48px, 7.5vw, 92px);
+		font-weight: 400;
+		line-height: 0.98;
+		letter-spacing: -0.065em;
+	}
+
+	h1 em,
+	h2 em {
+		color: var(--ochre);
+		font-weight: 400;
+	}
+
+	.banner-description {
+		max-width: 460px;
+		margin-bottom: 25px;
+		color: rgba(255, 255, 255, 0.86);
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.banner-button {
+		min-height: 46px;
+		display: inline-flex;
+		align-items: center;
+		gap: 25px;
+		padding: 0 18px;
+		color: var(--ink);
+		background: var(--paper);
+		font-size: 10px;
+		font-weight: 650;
+	}
+
+	.banner-button:hover {
+		background: var(--ochre);
+	}
+
+	.section-wrap {
+		width: min(1120px, 86%);
+		margin: 0 auto;
+	}
+
+	.visitor-info {
+		padding: 88px 0 82px;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 44px;
+		margin-bottom: 38px;
+	}
+
+	.section-heading .eyebrow,
+	.contact-copy .eyebrow {
+		margin-bottom: 14px;
+		color: var(--muted);
+		font-size: 8px;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: var(--serif);
+		font-size: clamp(39px, 5vw, 62px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1.05;
+	}
+
+	.section-intro {
+		width: min(390px, 42%);
+		margin-bottom: 3px;
+		color: #74665a;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.info-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.info-card {
+		min-height: 250px;
+		padding: 24px 23px;
+		border: 1px solid var(--line);
+		background: rgba(255, 255, 255, 0.27);
+	}
+
+	.info-number {
+		color: #a87535;
+		font-size: 8px;
+		letter-spacing: 0.14em;
+	}
+
+	.info-card h3 {
+		margin: 37px 0 12px;
+		font-family: var(--serif);
+		font-size: 25px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.info-card p {
+		margin-bottom: 0;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+
+	.info-disclaimer {
+		margin: 20px 0 0;
+		color: var(--muted);
+		font-size: 9px;
+		line-height: 1.7;
+	}
+
+	.contact-section {
+		padding: 88px 0 100px;
+		background: #efe7db;
+	}
+
+	.contact-layout {
+		display: grid;
+		grid-template-columns: 0.8fr 1fr;
+		align-items: start;
+		gap: 10%;
+	}
+
+	.contact-copy h2 {
+		margin-bottom: 18px;
+	}
+
+	.contact-copy > p:not(.eyebrow) {
+		max-width: 360px;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.85;
+	}
+
+	.site-footer {
+		min-height: 92px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 30px;
+		padding: 20px 6.1%;
+		border-top: 1px solid var(--line);
+	}
+
+	.back-home {
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.15em;
+	}
+
+	@media (max-width: 800px) {
+		.section-heading,
+		.contact-layout {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 24px;
+		}
+
+		.section-intro {
+			width: 100%;
+			max-width: 460px;
+		}
+
+		.info-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.info-card {
+			min-height: auto;
+		}
+
+		.info-card h3 {
+			margin-top: 22px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.site-header {
+			min-height: 68px;
+			padding: 12px 6%;
+		}
+
+		.site-header nav {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px 14px;
+			font-size: 9px;
+		}
+
+		.page-banner {
+			min-height: 400px;
+			padding: 60px 7%;
+			background-position: 58% center;
+		}
+
+		.section-wrap {
+			width: 86%;
+		}
+
+		.visitor-info,
+		.contact-section {
+			padding: 64px 0 72px;
+		}
+
+		.site-footer {
+			padding-right: 7%;
+			padding-left: 7%;
+		}
+	}
+</style>

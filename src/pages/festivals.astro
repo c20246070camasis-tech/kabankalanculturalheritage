@@ -1,0 +1,593 @@
+---
+interface Festival {
+	number: string;
+	type: string;
+	name: string;
+	description: string;
+	image: string;
+	alt: string;
+}
+
+const festivals: Festival[] = [
+	{
+		number: "01",
+		type: "FAITH · DANCE · DEVOTION",
+		name: "Sinulog de Kabankalan",
+		description:
+			"A community celebration of faith expressed through dance, music, and shared devotion.",
+		image: "/images/sinulog.jpg",
+		alt: "Dancers taking part in Sinulog de Kabankalan",
+	},
+	{
+		number: "02",
+		type: "CULTURE · COMMUNITY · JOY",
+		name: "Udyakan Festival",
+		description:
+			"A colorful gathering that celebrates Kabankalan's local culture and community spirit.",
+		image: "/images/udyakan.jpg",
+		alt: "Udyakan Festival dancers performing in colorful costumes",
+	},
+	{
+		number: "03",
+		type: "CITY · COMMUNITY",
+		name: "Kabankalan Charter Anniversary",
+		description:
+			"A civic occasion for the community to mark the city's history and celebrate local identity.",
+		image: "/images/plaza.jpg",
+		alt: "Kabankalan City Plaza illuminated for a community celebration",
+	},
+	{
+		number: "04",
+		type: "FAITH · LOCAL TRADITION",
+		name: "St. Francis Xavier Fiesta",
+		description:
+			"Religious and community observances connected with the city's patron saint and cathedral.",
+		image: "/images/cathedral.jpg",
+		alt: "St. Francis Xavier Cathedral in Kabankalan",
+	},
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#f5efe4" />
+		<meta
+			name="description"
+			content="Explore Kabankalan's annual festivals, cultural celebrations, and visitor etiquette."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Festivals &amp; Cultural Calendar | Kabankalan</title>
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Kabankalan guide home">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a href="/">Home</a>
+				<a href="/landmarks/">Landmarks</a>
+				<a href="/visit/">Visitor guide</a>
+			</nav>
+		</header>
+
+		<main>
+			<section class="page-banner">
+				<div class="banner-content">
+					<p class="eyebrow">
+						<span aria-hidden="true"></span> CULTURE · MUSIC ·
+						COMMUNITY
+					</p>
+					<h1>Festivals &amp; <em>Cultural Calendar</em></h1>
+					<p class="banner-description">
+						Step into the celebrations that bring Kabankalan's
+						stories, traditions, and neighbors together.
+					</p>
+					<a class="banner-button" href="#calendar">
+						Explore the celebrations
+						<span aria-hidden="true">↓</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="calendar section-wrap" id="calendar">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow">THE CITY COMES ALIVE</p>
+						<h2>Gather, celebrate, <em>belong.</em></h2>
+					</div>
+					<p class="section-intro">
+						These annual celebrations are a starting point for
+						discovering local culture. Exact dates and activities
+						can change each year; check official city or parish
+						announcements before you travel.
+					</p>
+				</div>
+
+				<div class="festival-grid">
+					{festivals.map((festival) => (
+						<article class="festival-card">
+							<div class="festival-image">
+								<img
+									src={festival.image}
+									alt={festival.alt}
+									loading="lazy"
+								/>
+								<span class="festival-number">
+									{festival.number}
+								</span>
+							</div>
+							<div class="festival-details">
+								<p class="festival-type">{festival.type}</p>
+								<h3>{festival.name}</h3>
+								<p>{festival.description}</p>
+								<span class="schedule-note">
+									ANNUAL · CHECK CURRENT DATES
+								</span>
+							</div>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="etiquette">
+				<div class="section-wrap etiquette-layout">
+					<div>
+						<p class="eyebrow">BE A THOUGHTFUL GUEST</p>
+						<h2>Enjoy the celebration.<br /><em>Respect the place.</em></h2>
+						<p class="etiquette-intro">
+							A little care helps make festivals welcoming for
+							residents and visitors alike.
+						</p>
+					</div>
+					<ul class="tips-list">
+						<li>
+							<span>01</span>
+							<p>
+								Follow event marshals and respect restricted
+								areas, processions, and places of worship.
+							</p>
+						</li>
+						<li>
+							<span>02</span>
+							<p>
+								Ask permission before taking close-up photos of
+								people, performers, or religious activities.
+							</p>
+						</li>
+						<li>
+							<span>03</span>
+							<p>
+								Use bins, bring a refillable water bottle, and
+								leave public spaces clean.
+							</p>
+						</li>
+						<li>
+							<span>04</span>
+							<p>
+								Wear comfortable shoes, check weather and
+								transport updates, and plan your trip home.
+							</p>
+						</li>
+					</ul>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<a class="brand" href="/">
+				<span class="brand-mark" aria-hidden="true">K</span>
+				<span class="brand-copy">
+					KABANKALAN<span>NEGROS OCCIDENTAL</span>
+				</span>
+			</a>
+			<a class="back-home" href="/">BACK TO HOME ↑</a>
+		</footer>
+	</body>
+</html>
+
+<style>
+	:root {
+		--paper: #f5efe4;
+		--ink: #34251e;
+		--muted: #806f61;
+		--ochre: #c58a45;
+		--line: #e2d6c7;
+		--serif: Georgia, "Times New Roman", serif;
+		--sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+		font-family: var(--sans);
+		color: var(--ink);
+		background: var(--paper);
+		scroll-behavior: smooth;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	body {
+		min-width: 320px;
+		margin: 0;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.site-header {
+		min-height: 82px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		padding: 0 6.1%;
+		background: var(--paper);
+	}
+
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+	}
+
+	.brand-mark {
+		width: 37px;
+		height: 37px;
+		display: grid;
+		place-items: center;
+		border: 1px solid #9a8876;
+		border-radius: 50%;
+		font-family: var(--serif);
+		font-size: 21px;
+		font-style: italic;
+	}
+
+	.brand-copy {
+		font-size: 11px;
+		font-weight: 750;
+		letter-spacing: 0.14em;
+	}
+
+	.brand-copy span {
+		display: block;
+		padding-top: 4px;
+		color: var(--muted);
+		font-size: 8px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+	}
+
+	.site-header nav {
+		display: flex;
+		gap: clamp(20px, 3vw, 42px);
+		font-size: 11px;
+		font-weight: 600;
+	}
+
+	.site-header nav a:hover,
+	.back-home:hover {
+		color: #98662f;
+	}
+
+	.page-banner {
+		min-height: 440px;
+		display: flex;
+		align-items: center;
+		padding: 72px 10%;
+		color: white;
+		background:
+			linear-gradient(90deg, rgba(37, 29, 34, 0.8), rgba(37, 29, 34, 0.24)),
+			url("/images/udyakan.jpg") center 48% / cover;
+	}
+
+	.banner-content {
+		width: min(680px, 100%);
+	}
+
+	.eyebrow {
+		margin: 0 0 20px;
+		font-size: 9px;
+		font-weight: 650;
+		letter-spacing: 0.17em;
+	}
+
+	.banner-content .eyebrow span {
+		width: 6px;
+		height: 6px;
+		display: inline-block;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--ochre);
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		font-family: var(--serif);
+		font-size: clamp(48px, 7.5vw, 92px);
+		font-weight: 400;
+		line-height: 0.98;
+		letter-spacing: -0.065em;
+	}
+
+	h1 em,
+	h2 em {
+		color: var(--ochre);
+		font-weight: 400;
+	}
+
+	.banner-description {
+		max-width: 470px;
+		margin-bottom: 25px;
+		color: rgba(255, 255, 255, 0.86);
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.banner-button {
+		min-height: 46px;
+		display: inline-flex;
+		align-items: center;
+		gap: 25px;
+		padding: 0 18px;
+		color: var(--ink);
+		background: var(--paper);
+		font-size: 10px;
+		font-weight: 650;
+	}
+
+	.banner-button:hover {
+		background: var(--ochre);
+	}
+
+	.section-wrap {
+		width: min(1120px, 86%);
+		margin: 0 auto;
+	}
+
+	.calendar {
+		padding: 88px 0 100px;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 44px;
+		margin-bottom: 38px;
+	}
+
+	.section-heading .eyebrow {
+		margin-bottom: 14px;
+		color: var(--muted);
+		font-size: 8px;
+	}
+
+	h2 {
+		margin-bottom: 0;
+		font-family: var(--serif);
+		font-size: clamp(39px, 5vw, 62px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1.05;
+	}
+
+	.section-intro {
+		width: min(400px, 42%);
+		margin-bottom: 3px;
+		color: #74665a;
+		font-size: 12px;
+		line-height: 1.8;
+	}
+
+	.festival-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 38px 22px;
+	}
+
+	.festival-image {
+		height: 280px;
+		position: relative;
+		overflow: hidden;
+		background: #d2c2aa;
+	}
+
+	.festival-image img {
+		width: 100%;
+		height: 100%;
+		display: block;
+		object-fit: cover;
+	}
+
+	.festival-number {
+		width: 34px;
+		height: 34px;
+		position: absolute;
+		top: 13px;
+		left: 13px;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		background: var(--paper);
+		font-size: 9px;
+	}
+
+	.festival-details {
+		padding-top: 16px;
+	}
+
+	.festival-type {
+		margin-bottom: 8px;
+		color: #a87535;
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.16em;
+	}
+
+	h3 {
+		margin-bottom: 8px;
+		font-family: var(--serif);
+		font-size: 27px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.festival-details > p:not(.festival-type) {
+		max-width: 440px;
+		margin-bottom: 15px;
+		color: #74665a;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+
+	.schedule-note {
+		color: var(--muted);
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.14em;
+	}
+
+	.etiquette {
+		padding: 88px 0;
+		color: var(--paper);
+		background: #343452;
+	}
+
+	.etiquette-layout {
+		display: grid;
+		grid-template-columns: 0.9fr 1fr;
+		gap: 10%;
+		align-items: start;
+	}
+
+	.etiquette .eyebrow {
+		color: #d1cedd;
+		font-size: 8px;
+	}
+
+	.etiquette h2 {
+		font-size: clamp(39px, 4.7vw, 58px);
+	}
+
+	.etiquette-intro {
+		max-width: 340px;
+		margin: 18px 0 0;
+		color: #d7d3e0;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+
+	.tips-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tips-list li {
+		display: grid;
+		grid-template-columns: 28px 1fr;
+		gap: 12px;
+		padding: 16px 0;
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+	}
+
+	.tips-list li span {
+		padding-top: 2px;
+		color: var(--ochre);
+		font-size: 8px;
+	}
+
+	.tips-list li p {
+		margin: 0;
+		color: #f1e9df;
+		font-size: 11px;
+		line-height: 1.8;
+	}
+
+	.site-footer {
+		min-height: 92px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 30px;
+		padding: 20px 6.1%;
+		border-top: 1px solid var(--line);
+	}
+
+	.back-home {
+		font-size: 8px;
+		font-weight: 650;
+		letter-spacing: 0.15em;
+	}
+
+	@media (max-width: 700px) {
+		.section-heading,
+		.etiquette-layout {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 20px;
+		}
+
+		.section-intro {
+			width: 100%;
+			max-width: 430px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.site-header {
+			min-height: 68px;
+			padding: 12px 6%;
+		}
+
+		.site-header nav {
+			flex-wrap: wrap;
+			justify-content: flex-end;
+			gap: 8px 14px;
+			font-size: 9px;
+		}
+
+		.page-banner {
+			min-height: 410px;
+			padding: 64px 7%;
+			background-position: 55% center;
+		}
+
+		.section-wrap {
+			width: 86%;
+		}
+
+		.calendar,
+		.etiquette {
+			padding: 65px 0 75px;
+		}
+
+		.festival-grid {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+
+		.festival-image {
+			height: 260px;
+		}
+
+		.site-footer {
+			padding-right: 7%;
+			padding-left: 7%;
+		}
+	}
+</style>
